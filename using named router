@@ -1,0 +1,54 @@
+import 'package:flutter/material.dart'; 
+void main() => runApp( 
+MaterialApp( 
+initialRoute: '/', 
+routes: { 
+'/': (context) => Scaffold( 
+appBar: AppBar(title: const Text('Home Screen')), 
+body: Center( 
+child: Column( 
+mainAxisSize: MainAxisSize.min, 
+children: [ 
+ElevatedButton( 
+child: const Text('Go to Screen 1'), 
+onPressed: () { 
+Navigator.pushNamed(context, '/screen1'); 
+}, 
+), 
+const SizedBox(height: 20), 
+ElevatedButton( 
+child: const Text('Go to Screen 2'), 
+onPressed: () { 
+Navigator.pushNamed(context, '/screen2'); 
+}, 
+), 
+], 
+), 
+), 
+), 
+'/screen1': (context) => Scaffold( 
+appBar: AppBar(title: const Text('Screen 1')), 
+body: Center( 
+child: ElevatedButton( 
+child: const Text('Go back to home'), 
+onPressed: () { 
+Navigator.pop(context); 
+}, 
+), 
+
+'/screen2': (context) => Scaffold( 
+appBar: AppBar(title: const Text('Screen 2')), 
+body: Center( 
+child: ElevatedButton( 
+child: const Text('Go back to Home'), 
+onPressed: () { 
+Navigator.pop(context); 
+}, 
+), 
+), 
+), 
+}, 
+), 
+); 
+), 
+), 
